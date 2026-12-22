@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Code, Briefcase, GraduationCap } from 'lucide-react';
 import { skills, workExperience, education } from '@/content/about/config';
@@ -19,7 +19,7 @@ export default function AboutMeComprehensiveSection() {
   return (
     <section
       id="about-me-comprehensive"
-      className="relative flex flex-col items-center py-8 md:py-12 container mx-auto"
+      className="relative flex flex-col items-center py-16 md:py-24 container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16"
     >
       {/* Title */}
       <motion.h2
@@ -61,9 +61,9 @@ export default function AboutMeComprehensiveSection() {
                 viewport={{ once: true, amount: 0.2 }}
                 className="about-card p-4 texture-overlay"
               >
-                <h5 className="text-[1.2rem] font-semibold mb-2" style={{ color: 'var(--text)' }}>
+                <h4 className="text-[1.2rem] font-semibold mb-2" style={{ color: 'var(--text)' }}>
                   {category}
-                </h5>
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {list.map((skill) => (
                     <span

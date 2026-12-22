@@ -1,4 +1,13 @@
-export const projects: ProjectType[] = [
+export interface ContentBlock {
+  type: 'text' | 'image' | 'code';
+  content?: string;
+  src?: string;
+  caption?: string;
+  align?: 'left' | 'right' | 'center';
+  language?: string;
+}
+
+const projectData: Array<ProjectType | undefined> = [
   {
     "id": "1",
     "title": "Analysis of ecommerce coupon sales using SAS Viya",
@@ -1369,6 +1378,10 @@ export const projects: ProjectType[] = [
 ];
 
 // Sort projects by date (newest first)
+export const projects: ProjectType[] = projectData.filter(
+  (project): project is ProjectType => project !== undefined,
+);
+
 export const sortedProjects: ProjectType[] = projects.sort((a, b) => {
   return new Date(b.date).getTime() - new Date(a.date).getTime();
 });

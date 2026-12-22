@@ -31,24 +31,38 @@ export const skills: Skill[] = [
 export const workExperience: WorkExperience[] = [
   {
     id: "1",
-    title: 'SAS Analyst ',
-    company: 'ST Engineering Mission Software & Services Pte. Ltd.',
-    duration: 'April 2025 – June 2026',
-    description: "Resolved SQL and SAS Data Step issues in Enterprise Guide, maintaining and enhancing ETL pipelines for accurate reporting. Conducted UAT, wrote test cases, and validated SAS programs and Visual Investigator UI, reducing post-deployment defects and ensuring stable, maintainable code.",
+    title: "SAS Analyst",
+    company: "Ascendion Engineering Solutions Singapore",
+    duration: "April 2025 – June 2026",
+    description: "Supported a large-scale government case management system using SAS, Python and SQL, contributing to enterprise data processing, integration and reporting. Investigated data quality, transformation and integration issues across enterprise systems, performing root cause analysis and implementing fixes to improve data accuracy, consistency and reliability. Worked with developers and business stakeholders to understand requirements, troubleshoot application and data issues, and validate solutions against business expectations. Conducted UAT and validated system enhancements, data processing changes and reporting outputs, supporting production deployment and post-deployment verification of enterprise analytics applications."
   },
   {
     id: "2",
-    title: 'Analyst (SAS developer)',
-    company: 'NCS Pte Ltd.',
-    duration: 'April 2023 - March 2024',
-    description: "Supported a government Datamart project by troubleshooting and optimizing ETL pipelines with SAS and SQL, applying data wrangling to resolve issues, collaborating on solutions aligned with business requirements, and addressing user-reported problems to enhance data integrity and satisfaction.",
+    title: "SAS Developer (Analyst)",
+    company: "NCS Pte Ltd",
+    duration: "April 2023 – March 2024",
+    description: "Supported a government agency's enterprise DataMart environment using SAS and SQL, working with ETL workflows and integrated datasets used in downstream operational reporting. Investigated data discrepancies and ETL failures through root cause analysis, improving the accuracy, consistency and reliability of enterprise datasets. Collaborated with stakeholders to understand data requirements and implement changes supporting operational reporting and analytics. Tested and validated data transformations and reporting changes to verify accuracy and consistency before deployment."
   },
   {
     id: "3",
-    title: 'Data Analyst',
-    company: 'SAS Institute Pte Ltd (With attachment to NCS Pte Ltd) ',
-    duration: 'June 2022 - March 2023',
-    description: "Resolved technical issues and enhanced SAS code to improve the functionality, reliability, and accuracy of SAS Visual Analytics reports, including extraction of user behaviour from report logs for more precise audit logging.",
+    title: "Data Analyst (SAS Data Science AIML Program)",
+    company: "SAS Institute Pte Ltd",
+    duration: "June 2022 – March 2023",
+    description: "Deployed to NCS Pte Ltd to troubleshoot SAS code issues and improve the functionality and reliability of data used in SAS Visual Analytics reports. Developed SAS scripts to analyse report usage logs, supporting monitoring, auditing and operational insights."
+  },
+  {
+    id: "4",
+    title: "Process Engineer",
+    company: "ASM Pacific Technology",
+    duration: "February 2021 – June 2021",
+    description: "Conducted performance evaluation and parameter tuning for wire bonding equipment, using data-driven testing to assess and optimise machine performance."
+  },
+  {
+    id: "5",
+    title: "Process Engineer",
+    company: "STMicroelectronics",
+    duration: "August 2020 – February 2021",
+    description: "Monitored and analysed Statistical Process Control (SPC) charts and process trends to identify anomalies and assess process stability."
   }
 ];
 

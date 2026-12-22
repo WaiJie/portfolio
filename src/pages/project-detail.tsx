@@ -1,33 +1,10 @@
-import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import { projects } from '../content/projects/config';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { projects, type ContentBlock } from '../content/projects/config';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
-import Header from '../components/header';
-
-interface ContentBlock {
-  type: 'text' | 'image' | 'code';
-  content?: string;
-  src?: string;
-  caption?: string;
-  align?: 'left' | 'right' | 'center';
-  language?: string;
-}
-
-interface Project {
-  id: string;
-  title: string;
-  slug: string;
-  shortDescription: string;
-  image: string;
-  photo_credit?: string;
-  tags: string[];
-  externalLinks?: { url: string; label: string; description: string }[];
-  date: string;
-  blocks?: ContentBlock[];
-}
 
 function ContentBlockRenderer({ block, projectTitle }: { block: ContentBlock; projectTitle: string }) {
   const { type, content, src, caption, align, language } = block || {};
@@ -47,7 +24,7 @@ function ContentBlockRenderer({ block, projectTitle }: { block: ContentBlock; pr
   }`;
 
   switch (type) {
-    case 'text':
+    case 'text': {
       if (!content) return null;
 
       const lines = content.split('\n').filter((l) => l.trim() !== '');
@@ -72,6 +49,7 @@ function ContentBlockRenderer({ block, projectTitle }: { block: ContentBlock; pr
           {content}
         </p>
       );
+    }
 
     case 'image':
       return (
@@ -108,13 +86,47 @@ export default function ProjectDetail() {
     window.scrollTo(0, 0);
   }, [slug]);
 
-  if (!project) return <p>Project not found</p>;
+  useEffect(() => {
+    document.title = project ? `${project.title} - Wai Jie` : 'Project not found - Wai Jie';
+    return () => {
+      document.title = 'Wai Jie - Data Analytics Portfolio';
+    };
+  }, [project]);
+
+  useEffect(() => {
+    if (project) document.getElementById('project-title')?.focus();
+  }, [project]);
+
+  if (!project) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--bg)] dark:bg-[var(--bg-soft)]">
+        <div className="container mx-auto px-4 pt-28 pb-12 relative z-10 max-w-4xl text-center">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text)' }}>
+            Project not found
+          </h1>
+          <p className="text-lg mb-8" style={{ color: 'var(--text-muted)' }}>
+            That project may have been renamed or removed.
+          </p>
+          <Button asChild variant="outline">
+            <Link to="/#projects">
+              <ArrowLeft className="h-4 w-4 mr-2" /> Back to projects
+            </Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] dark:bg-[var(--bg-soft)]">
-      <Header />
-
       <div className="container mx-auto px-4 pt-28 pb-12 relative z-10 max-w-4xl">
+        <Link
+          to="/#projects"
+          className="inline-flex items-center gap-2 text-sm mb-6 transition-colors hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to projects
+        </Link>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,7 +134,12 @@ export default function ProjectDetail() {
           className="text-center"
         >
           {/* Title & Description */}
-          <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: 'var(--text)' }}>
+          <h1
+            id="project-title"
+            tabIndex={-1}
+            className="text-3xl md:text-4xl font-bold mb-4 focus:outline-none"
+            style={{ color: 'var(--text)' }}
+          >
             {project.title}
           </h1>
           <p className="text-xl mb-6 max-w-3xl mx-auto text-left" style={{ color: 'var(--text-muted)' }}>
@@ -201,10 +218,12 @@ export default function ProjectDetail() {
                     </p>
                     <Button
                       variant="outline"
-                      onClick={() => window.open(link.url, '_blank')}
+                      asChild
                       className="text-[var(--text)] border-[var(--accent-soft)] bg-transparent hover:text-[var(--accent)] hover:border-[var(--accent)] shadow-none"
                     >
-                      <ExternalLink className="h-4 w-4 mr-2" /> {link.label}
+                      <a href={link.url} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="h-4 w-4 mr-2" /> {link.label}
+                      </a>
                     </Button>
                   </div>
                 ))}

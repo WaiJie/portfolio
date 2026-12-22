@@ -1,19 +1,27 @@
-import React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/theme-context';
 import { Button } from './ui/button';
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  className?: string;
+}
+
+export function ThemeToggle({ className = '' }: ThemeToggleProps) {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div className="flex items-center rounded-full p-1 bg-[var(--bg-soft)] border border-[var(--card-border)]">
+    <div
+      role="group"
+      aria-label="Theme"
+      className={`flex items-center rounded-full p-1 bg-[var(--bg-soft)] border border-[var(--card-border)] ${className}`}
+    >
       <Button
         variant={theme === 'light' ? 'secondary' : 'ghost'}
         size="icon"
         onClick={() => setTheme('light')}
-        className="rounded-full focus:outline-none focus:ring-0 focus:ring-offset-0"
+        className={`rounded-full ${theme === 'light' ? 'text-[var(--accent)] ring-1 ring-[var(--accent)]' : ''}`}
         aria-label="Switch to light theme"
+        aria-pressed={theme === 'light'}
       >
         <Sun className="h-4 w-4" />
       </Button>
@@ -21,8 +29,9 @@ export function ThemeToggle() {
         variant={theme === 'dark' ? 'secondary' : 'ghost'}
         size="icon"
         onClick={() => setTheme('dark')}
-        className="rounded-full focus:outline-none focus:ring-0 focus:ring-offset-0"
+        className={`rounded-full ${theme === 'dark' ? 'text-[var(--accent)] ring-1 ring-[var(--accent)]' : ''}`}
         aria-label="Switch to dark theme"
+        aria-pressed={theme === 'dark'}
       >
         <Moon className="h-4 w-4" />
       </Button>

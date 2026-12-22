@@ -9,13 +9,14 @@
 
 /* ---------- LIGHT – e-book paper beige ---------- */
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --bg-soft: #f5f2e8;
 
   --text: #3a2b18;
   --text-muted: #7a6b58;
 
-  --accent: #b5841f; /* New highlight color (rich brown/gold) */
+  --accent: #8a6414; /* Accessible gold for light surfaces */
   --accent-soft: #d4a017;
   --glow: rgba(181, 132, 31, 0.28);
 
@@ -25,7 +26,7 @@
   --tag-bg: #f9f5e9;
   --tag-text: #3a2b18;
 
-  --link: #b5841f;
+  --link: #8a6414;
 
   --about-pill-bg: #eae3d3; /* Darker beige for contrast on cards */
   --about-pill-text: #3a2b18;
@@ -33,6 +34,7 @@
 
 /* ---------- DARK – cyan nebula ---------- */
 .dark {
+  color-scheme: dark;
   --bg: #0b1120;
   --bg-soft: #141b2d;
 
@@ -265,3 +267,27 @@ a:hover { color: var(--accent); }
   color: var(--text);
   /* NO hover */
 }
+
+/* =========================================================
+   MOTION, ANCHORS & TYPE DEFAULTS
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .dark .nebula-background::before {
+    animation: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
